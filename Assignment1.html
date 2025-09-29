@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>University of Regina — Data Science | Department of Computer Science</title>
+  <meta name="description" content="Data Science program at the Department of Computer Science, University of Regina — curriculum, admissions, tuition, facts, and contacts." />
+  <style>
+    :root {
+      --green-900: #0b3d2e;
+      --green-800: #0f513b;
+      --green-700: #115e38;
+      --green-600: #18734b;
+      --green-500: #1e7a46;
+      --green-100: #e7f5ec;
+      --yellow-500: #ffca28;
+      --yellow-400: #ffd54f;
+      --yellow-100: #fff8db;
+      --bg: #f6faf7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dfe7e2;
+      --shadow: 0 10px 30px rgba(11, 61, 46, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    /* Top Notice */
+    .notice {
+      background: linear-gradient(90deg, var(--yellow-500), var(--yellow-400));
+      color: #2b2b2b;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 16px 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .brand-badge { background: var(--green-900); color: white; padding: 8px 10px; border-radius: 10px; font-weight: 900; letter-spacing: 0.5px; }
+    .brand small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; }
+
+    .menu { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
+    .menu > li { position: relative; }
+    .menu > li > a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 10px 8px; border-radius: 10px; display: inline-block; }
+    .menu > li > a:hover { background: var(--green-100); }
+
+    /* Dropdowns (CSS-only hover) */
+    .dropdown { position: absolute; left: 0; top: calc(100% + 8px); background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 240px; padding: 10px; display: none; }
+    .menu > li:hover .dropdown { display: block; }
+    .dropdown a { display: block; padding: 10px 12px; text-decoration: none; color: var(--ink); border-radius: 10px; font-weight: 600; }
+    .dropdown a small { display: block; color: var(--muted); font-weight: 500; }
+    .dropdown a:hover { background: var(--green-100); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(1200px 600px at 20% 20%, var(--yellow-100), transparent),
+                  radial-gradient(1000px 500px at 90% 10%, #dff4e7, transparent),
+                  linear-gradient(180deg, #ffffff, #f4fbf6);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; padding: 56px 20px 36px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+    .hero h1 { font-size: clamp(28px, 4vw, 48px); line-height: 1.1; margin: 0 0 10px; color: var(--green-900); }
+    .hero p { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
+    .cta { display: flex; gap: 12px; }
+    .btn { border: none; border-radius: 999px; padding: 12px 18px; font-weight: 800; cursor: pointer; }
+    .btn-primary { background: var(--green-700); color: #fff; box-shadow: var(--shadow); }
+    .btn-primary:hover { background: var(--green-600); }
+    .btn-outline { background: #fff; color: var(--green-800); border: 2px solid var(--green-700); }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+
+    /* Stats */
+    .stats { max-width: 1200px; margin: 24px auto; padding: 0 20px 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; box-shadow: var(--shadow); }
+    .stat h3 { margin: 6px 0 2px; font-size: 24px; color: var(--green-900); }
+    .stat p { margin: 0; color: var(--muted); font-weight: 600; }
+
+    /* Sections */
+    section { padding: 36px 20px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 28px; color: var(--green-900); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card h4 { margin: 0 0 10px; color: var(--green-800); }
+    .badge { display: inline-block; background: var(--yellow-400); color: #1b1b1b; padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+
+    .list { margin: 0; padding-left: 18px; }
+    .list li { margin: 6px 0; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    thead th { background: var(--green-900); color: #fff; }
+    tbody tr:hover { background: #f7fbf8; }
+
+    /* FAQ */
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--green-800); }
+
+    /* Footer */
+    footer { background: var(--green-900); color: #cfe7db; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 26px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .footer-inner a { color: #eafff2; text-decoration: none; }
+    .subfooter { background: #082e24; color: #b7d8cc; text-align: center; padding: 10px 20px; font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .stats { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mock site disclaimer for assignment -->
+  <!-- NOTE: This is a mock website for an academic assignment (CS716). Replace placeholders (fees, credits, contact) with official information before public use. -->
+
+  <div class="notice">Data Science @ U of R CS — Green & Gold | Practical. Ethical. Impact‑Driven.</div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">U of R</div>
+        <div>
+          <div>Department of Computer Science</div>
+          <small>Data Science Program</small>
+        </div>
+      </div>
+      <ul class="menu">
+        <li>
+          <a href="#why">Program</a>
+          <div class="dropdown" aria-label="Program submenu">
+            <a href="#glance">At a Glance <small>Duration, credits, delivery</small></a>
+            <a href="#options">Program Options <small>1‑year, 16‑mo, extended</small></a>
+            <a href="#plans">Study Plans <small>12/16/20‑mo samples</small></a>
+            <a href="#curriculum">Curriculum <small>Core & electives</small></a>
+            <a href="#courses">Full Course List <small>All courses</small></a>
+            <a href="#capstone">Capstone & Co‑op <small>Work experience</small></a>
+          </div>
+        </li>
+        <li>
+          <a href="#admissions">Admissions</a>
+          <div class="dropdown" aria-label="Admissions submenu">
+            <a href="#requirements">Requirements <small>Background & prep</small></a>
+            <a href="#deadlines">Deadlines <small>Apply early</small></a>
+            <a href="#contact">Tuition &amp; Fees <small>Contact us for current rates</small></a>
+          </div>
+        </li>
+        <li>
+          <a href="#about">About</a>
+          <div class="dropdown" aria-label="About submenu">
+            <a href="#labs">Labs & Partnerships <small>AI & data</small></a>
+            <a href="#faq">FAQ <small>Quick answers</small></a>
+            <a href="#contact">Contact <small>We’re here to help</small></a>
+          </div>
+        </li>
+        <li><a class="btn btn-primary" href="#apply">Apply Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Data Science at the University of Regina</h1>
+        <p>Build strong foundations in statistics, computing, and communication to turn data into insight and impact. A practical, portfolio‑building program with capstone delivery and optional co‑op.</p>
+        <div class="cta">
+          <a href="#glance" class="btn btn-primary">Explore Program</a>
+          <a href="#curriculum" class="btn btn-outline">See Curriculum</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Program highlights">
+        <span class="badge">Program Highlights</span>
+        <ul class="list">
+          <li>Applied learning with capstone delivery to real stakeholders</li>
+          <li>Strong foundations in statistics, ML, SQL, and data engineering</li>
+          <li>Decision-focused visualization and communication training</li>
+          <li>Options for accelerated completion and flexible electives</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats" aria-label="Program facts">
+    <div class="stat"><h3>30–36</h3><p>Total credits (sample plan)</p></div>
+    <div class="stat"><h3>12–16 mo</h3><p>Typical duration</p></div>
+    <div class="stat"><h3>3 Tracks</h3><p>Analytics · ML · Data Eng</p></div>
+    <div class="stat"><h3>1 Capstone</h3><p>Real stakeholder delivery</p></div>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <h2 class="section-title">Why this program</h2>
+      <div class="grid">
+        <article class="card">
+          <h4>End‑to‑End Skillset</h4>
+          <p>From SQL and data pipelines to modeling and dashboards, the curriculum mirrors the real analytics lifecycle used in industry and public sector.</p>
+        </article>
+        <article class="card">
+          <h4>Decision‑Ready Communication</h4>
+          <p>Courses and assessments emphasize structured abstracts, posters, and presentations that translate model metrics into business impact.</p>
+        </article>
+        <article class="card">
+          <h4>Ethics & Responsible AI</h4>
+          <p>Privacy, fairness, and transparency are integrated across courses, aligning with modern AI governance and audit requirements.</p>
+        </article>
+        <article class="card">
+          <h4>Flexible Pathways</h4>
+          <p>Accelerated options, elective depth, and optional co‑op enable tailoring toward analytics, ML, or data engineering roles.</p>
+        </article>
+        <article class="card">
+          <h4>Prairie Partnerships</h4>
+          <p>Engagement with regional industry and public organizations creates applied opportunities with real datasets and constraints.</p>
+        </article>
+        <article class="card">
+          <h4>Reproducible Practice</h4>
+          <p>Versioned datasets and notebooks support reproducibility so analyses withstand operational and compliance reviews.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="glance">
+    <div class="wrap">
+      <h2 class="section-title">At a Glance</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Format & Duration</h4>
+          <ul class="list">
+            <li>On‑campus with hands‑on labs; select hybrid options</li>
+            <li>Typical completion in 12–16 months (accelerated pathway available)</li>
+            <li>Cohort learning with team projects and studio sessions</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Credits & Structure</h4>
+          <ul class="list">
+            <li>30–36 total credits (sample plan; verify official calendar)</li>
+            <li>Core: statistics, ML, databases/SQL, data engineering, visualization</li>
+            <li>Electives by track (Analytics, ML, Data Engineering)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Deliverables</h4>
+          <ul class="list">
+            <li>Capstone with external or internal stakeholder</li>
+            <li>Portfolio: notebooks, reports, and dashboards</li>
+            <li>Poster and oral presentation for final showcase</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="options">
+    <div class="wrap">
+      <h2 class="section-title">Program Options & Duration</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Accelerated (12 months, ~30 credits)</h4>
+          <ul class="list">
+            <li>Three consecutive terms (Fall–Winter–Spring/Summer)</li>
+            <li>Focus on core + select electives; capstone in final term</li>
+            <li>Best for those targeting rapid upskilling; co‑op not included</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Standard (16 months, 33–36 credits)</h4>
+          <ul class="list">
+            <li>Two academic terms + capstone term; optional 4–8 month co‑op</li>
+            <li>Balanced load with room for electives and specialization</li>
+            <li>Common completion window for most students</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Extended / Research (20–24 months, 36+ credits)</h4>
+          <ul class="list">
+            <li>Deeper elective set, optional thesis or extended practicum</li>
+            <li>Suitable for research‑oriented pathways or multi‑term work terms</li>
+            <li>Ideal when combining study with part‑time professional work</li>
+          </ul>
+        </div>
+      </div>
+      <p style="color:var(--muted);">*Illustrative options for assignment purposes — verify official calendar for current structures and credit totals.</p>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <h2 class="section-title">Study Plans (Sample)</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>12‑Month (Accelerated)</h4>
+          <table>
+            <thead><tr><th>Term</th><th>Courses (credits)</th></tr></thead>
+            <tbody>
+              <tr><td>Term 1</td><td>Statistical Foundations (3); Databases & SQL (3); Visualization & Communication (3)</td></tr>
+              <tr><td>Term 2</td><td>Machine Learning (3); Data Engineering & Pipelines (3); Elective (3)</td></tr>
+              <tr><td>Term 3</td><td>Elective (3); Elective (3); Capstone Project (6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>16‑Month (Standard + Optional Co‑op)</h4>
+          <table>
+            <thead><tr><th>Term</th><th>Courses (credits)</th></tr></thead>
+            <tbody>
+              <tr><td>Term 1</td><td>Statistical Foundations (3); Databases & SQL (3); Visualization & Communication (3)</td></tr>
+              <tr><td>Term 2</td><td>Machine Learning (3); Data Engineering & Pipelines (3); Elective (3)</td></tr>
+              <tr><td>Term 3</td><td>Co‑op Work Term (0) — 4–8 months, paid placement where available</td></tr>
+              <tr><td>Term 4</td><td>Elective (3); Elective (3); Capstone Project (6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>20‑Month (Extended/Research)</h4>
+          <table>
+            <thead><tr><th>Term</th><th>Courses (credits)</th></tr></thead>
+            <tbody>
+              <tr><td>Term 1</td><td>Statistical Foundations (3); Databases & SQL (3); Visualization & Communication (3)</td></tr>
+              <tr><td>Term 2</td><td>Machine Learning (3); Data Engineering & Pipelines (3); Elective (3)</td></tr>
+              <tr><td>Term 3</td><td>Co‑op / Practicum (0–6) — extended work experience or research prep</td></tr>
+              <tr><td>Term 4</td><td>Elective (3); Responsible AI & Model Risk (3); Thesis/Capstone (6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p style="color:var(--muted);">*Sample study plans for assignment — actual course sequencing and credits may differ. Consult the official calendar.</p>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="wrap">
+      <h2 class="section-title">Curriculum Overview</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Core Courses</h4>
+          <ul class="list">
+            <li>Statistical Foundations for Data Science</li>
+            <li>Machine Learning: Methods & Practice</li>
+            <li>Databases & SQL for Analytics</li>
+            <li>Data Engineering & Pipelines</li>
+            <li>Visualization & Communication for Decisions</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Electives (Sample)</h4>
+          <ul class="list">
+            <li>Forecasting & Time Series Analytics</li>
+            <li>Applied NLP & Text Analytics</li>
+            <li>Optimization & Operations Analytics</li>
+            <li>Cloud Analytics & Scalable Data Systems</li>
+            <li>Responsible AI & Model Risk</li>
+          </ul>
+        </div>
+        <div class="card" id="capstone">
+          <h4>Capstone & Co‑op</h4>
+          <ul class="list">
+            <li>Project scoping, milestones, and stakeholder check‑ins</li>
+            <li>Delivery: clean data layer, model/report, and a decision‑ready dashboard</li>
+            <li><strong>Co‑op (optional):</strong> 4–8 month paid placement where available; eligibility after core terms and in good standing</li>
+            <li>Career support: resume/portfolio review, interview prep, and employer showcases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="wrap">
+      <h2 class="section-title">Full Course List (Sample Titles & Credits)</h2>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Course Title</th><th>Credits</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Core</td><td>Statistical Foundations for Data Science</td><td>3</td></tr>
+          <tr><td>Core</td><td>Machine Learning: Methods & Practice</td><td>3</td></tr>
+          <tr><td>Core</td><td>Databases & SQL for Analytics</td><td>3</td></tr>
+          <tr><td>Core</td><td>Data Engineering & Pipelines</td><td>3</td></tr>
+          <tr><td>Core</td><td>Visualization & Communication for Decisions</td><td>3</td></tr>
+          <tr><td>Core</td><td>Responsible AI & Model Risk</td><td>3</td></tr>
+          <tr><td>Elective</td><td>Forecasting & Time Series Analytics</td><td>3</td></tr>
+          <tr><td>Elective</td><td>Applied Natural Language Processing</td><td>3</td></tr>
+          <tr><td>Elective</td><td>Optimization & Operations Analytics</td><td>3</td></tr>
+          <tr><td>Elective</td><td>Cloud Analytics & Scalable Data Systems</td><td>3</td></tr>
+          <tr><td>Elective</td><td>Data Ethics, Privacy & Governance</td><td>3</td></tr>
+          <tr><td>Capstone</td><td>Industry Capstone Project</td><td>6</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted);">*Illustrative list for assignment — replace with official course codes and descriptions from the calendar.</p>
+    </div>
+  </section>
+
+  <section id="admissions">
+    <div class="wrap">
+      <h2 class="section-title">Admissions</h2>
+      <div class="grid">
+        <div class="card" id="requirements">
+          <h4>Requirements</h4>
+          <ul class="list">
+            <li>Bachelor’s degree in computing, statistics, engineering, or related field</li>
+            <li>Preparation in programming, calculus/linear algebra, and basic statistics</li>
+            <li>Experience with Python or R, and SQL is recommended</li>
+            <li>English proficiency per University policy</li>
+          </ul>
+        </div>
+        <div class="card" id="fees">
+          <h4>Tuition &amp; Fees</h4>
+          <p>For current tuition and fee information, please contact the Department of Computer Science or the Registrar’s Office.</p>
+          <p>Phone: (306) 555‑0123 • Email: cs-datascience@example.ca</p>
+          <p style="color:var(--muted); font-size:14px;">*This mock site intentionally omits fee tables. Refer to official channels for up‑to‑date amounts.</p>
+        </div>
+        <div class="card" id="deadlines">
+          <h4>Deadlines & How to Apply</h4>
+          <ul class="list">
+            <li>Applications reviewed on a rolling basis; apply early</li>
+            <li>Required materials: transcripts, statement, CV, references</li>
+            <li>Submit through the University’s graduate admissions portal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="section-title">About the Environment</h2>
+      <div class="grid">
+        <div class="card" id="labs">
+          <h4>Labs & Partnerships</h4>
+          <p>Research groups in AI, HCI, and software systems connect to applied analytics projects. Partnerships across public and private sectors enable access to real datasets and domain expertise.</p>
+        </div>
+        <div class="card">
+          <h4>Learning Culture</h4>
+          <p>Collaborative studio‑style labs, peer reviews, and communication‑oriented assessments ensure that technical work translates into decision‑ready outcomes.</p>
+        </div>
+        <div class="card">
+          <h4>Governance & Quality</h4>
+          <p>Ethics, privacy, and reproducibility are embedded across courses, preparing graduates for audit‑ready analytics in regulated environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <h2 class="section-title">FAQ</h2>
+    <details>
+      <summary>Is the program more applied or theoretical?</summary>
+      <p>The program balances core theory (statistics, ML) with applied practice (pipelines, dashboards, capstone). Coursework emphasizes reproducible workflows and decision‑focused communication.</p>
+    </details>
+    <details>
+      <summary>Are internships or co‑ops available?</summary>
+      <p>An optional co‑op pathway and capstone with real stakeholders create opportunities to apply skills with real constraints and timelines.</p>
+    </details>
+    <details>
+      <summary>Can the program be completed on an accelerated timeline?</summary>
+      <p>Sample plans show 12–16 months for typical completion with an accelerated option. Confirm availability and requirements in the official calendar.</p>
+    </details>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <h2 class="section-title">Ready to Apply?</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Contact</h4>
+          <p><strong>Department of Computer Science</strong><br/>University of Regina, Regina, SK, Canada<br/>
+          Phone: (306) 555‑0123 • Email: cs-datascience@example.ca</p>
+          <p style="color:var(--muted); font-size:14px;">*Placeholders for assignment — replace with official contact details before publishing.</p>
+        </div>
+        <div class="card">
+          <h4>Checklist</h4>
+          <ul class="list">
+            <li>Unofficial transcripts & degree proof</li>
+            <li>Statement of purpose and CV</li>
+            <li>Two references</li>
+            <li>English proficiency (if applicable)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Apply</h4>
+          <p>Submit via the University’s graduate admissions portal. For scholarships and funding, consult the Faculty of Graduate Studies.</p>
+          <a class="btn btn-primary" href="#" aria-disabled="true">Open Application Portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4 style="margin:0 0 8px;">Program</h4>
+        <a href="#glance">At a Glance</a><br/>
+        <a href="#curriculum">Curriculum</a><br/>
+        <a href="#capstone">Capstone</a>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px;">Admissions</h4>
+        <a href="#requirements">Requirements</a><br/>
+        <a href="#fees">Tuition & Fees</a><br/>
+        <a href="#deadlines">Deadlines</a>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px;">About</h4>
+        <a href="#labs">Labs & Partnerships</a><br/>
+        <a href="#faq">FAQ</a><br/>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px;">Green & Gold</h4>
+        <p>Built with an emphasis on responsible AI, reproducibility, and decision‑ready communication.</p>
+      </div>
+    </div>
+    <div class="subfooter">© Department of Computer Science, University of Regina — Data Science Program (Mock Site for CS716 Assignment)</div>
+  </footer>
+</body>
+</html>
